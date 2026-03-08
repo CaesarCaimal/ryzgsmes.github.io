@@ -1,0 +1,12 @@
+:root {
+    --bg-dark: #0f0f13;
+    --bg-card: #1a1a24;
+    --primary: #6c5ce7;
+    --accent: #00cec9;
+    --text: #ffffff;
+    --text-muted: #a0a0a0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body { background-color: var(--bg-dark

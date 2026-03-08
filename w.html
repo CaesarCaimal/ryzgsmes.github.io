@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ryz Games - Top Up Game Termurah & Terpercaya</title>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --dark: #1e1e2e;
+            --darker: #161622;
+            --light: #f5f6fa;
+            --accent: #00cec9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--darker);
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--dark);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(30, 30, 46, 0.8), rgba(30, 30, 46, 0.9)), url('https://source.unsplash.com/random/1600x600/?gaming');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        .btn-cta {
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-cta:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        /* --- GAME LIST --- */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .game-card {
+            background: var(--dark);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #333;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+            border-color: var(--primary);
+        }
+
+        .game-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .game-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .game-info h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        /* --- ORDER FORM SECTION --- */
+        #order-section {
+            display: none; /* Hidden by default */
+            background: var(--dark);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 1px solid var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background: var(--darker);
+            border: 1px solid #444;
+            color: white;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .product-card {
+            background: var(--darker);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .product-card:hover, .product-card.active {
+            border-color: var(--primary);
+            background: #2a2a3d;
+        }
+
+        .product-card h4 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .product-card p {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent);
+            color: var(--darker);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #00b8b4;
+            transform: scale(1.02);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--dark);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 50px;
+            border-top: 1px solid #333;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; } /* Simplified for mobile */
+            .game-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Ryz <span>Games</span></div>
+        <nav class="nav-links">
+            <a href="#home">Beranda</a>
+            <a href="#games">Daftar Game</a>
+            <a href="#order">Cara Order</a>
+            <a href="#contact">Kontak</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Top Up Game Termurah</h1>
+        <p>Proses Kilat, Aman, dan Terpercaya. Layanan 24 Jam Nonstop.</p>
+        <a href="#games" class="btn-cta">Mulai Top Up</a>
+    </section>
+
+    <!-- Game List -->
+    <div class="container" id="games">
+        <h2 class="section-title">Pilih Game Favoritmu</h2>
+        <div class="game-grid">
+            <!-- Game 1 -->
+            <div class="game-card" onclick="selectGame('Free Fire', 'https://upload.wikimedia.org/wikipedia/en/2/23/Free_Fire_Logo.png')">
+                <img src="https://upload.wikimedia.org/wikipedia/en/2/23/Free_Fire_Logo.png" alt="Free Fire">
+                <div class="game-info">
+                    <h3>Free Fire</h3>
+                </div>
+            </div>
+            <!-- Game 2 -->
+            <div class="game-card" onclick="selectGame('Mobile Legends', 'https://upload.wikimedia.org/wikipedia/en/thumb/9/9f/Mobile_Legends_Bang_Bang_logo.svg/1200px-Mobile_Legends_Bang_Bang_logo.svg.png')">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/9f/Mobile_Legends_Bang_Bang_logo.svg/1200px-Mobile_Legends_Bang_Bang_logo.svg.png" alt="Mobile Legends">
+                <div class="game-info">
+                    <h3>Mobile Legends</h3>
+                </div>
+            </div>
+            <!-- Game 3 -->
+            <div class="game-card" onclick="selectGame('PUBG Mobile', 'https://upload.wikimedia.org/wikipedia/en/5/52/PUBG_Mobile_logo.png')">
+                <img src="https://upload.wikimedia.org/wikipedia/en/5/52/PUBG_Mobile_logo.png" alt="PUBG Mobile">
+                <div class="game-info">
+                    <h3>PUBG Mobile</h3>
+                </div>
+            </div>
+            <!-- Game 4 -->
+            <div class="game-card" onclick="selectGame('Genshin Impact', 'https://upload.wikimedia.org/wikipedia/en/3/31/Genshin_Impact_logo.svg')">
+                <img src="https://upload.wikimedia.org/wikipedia/en/3/31/Genshin_Impact_logo.svg" alt="Genshin Impact">
+                <div class="game-info">
+                    <h3>Genshin Impact</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Form Section (Hidden Initially) -->
+        <div id="order-section">
+            <h2 style="margin-bottom: 20px; color: var(--accent);">Formulir Top Up</h2>
+            
+            <!-- Step 1: Data Akun -->
+            <div class="form-group">
+                <label>1. Masukkan Data Akun</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="userId" class="form-control" placeholder="User ID">
+                    <input type="text" id="zoneId" class="form-control" placeholder="Zone ID (Jika ada)">
+                </div>
+                <small style="color: #aaa;">Contoh: 12345678 (1234)</small>
+            </div>
+
+            <!-- Step 2: Pilih Nominal -->
+            <div class="form-group">
+                <label>2. Pilih Nominal Top Up</label>
+                <div class="product-grid" id="productList">
+                    <!-- Produk akan muncul via JS -->
+                </div>
+            </div>
+
+            <!-- Step 3: Pilih Pembayaran -->
+            <div class="form-group">
+                <label>3. Pilih Pembayaran</label>
+                <select id="paymentMethod" class="form-control">
+                    <option value="QRIS">QRIS (All E-Wallet)</option>
+                    <option value="DANA">DANA</option>
+                    <option value="OVO">OVO</option>
+                    <option value="GoPay">GoPay</option>
+                    <option value="BCA">Transfer Bank BCA</option>
+                </select>
+            </div>
+
+            <button class="btn-submit" onclick="sendToWhatsapp()">
+                <i class="fab fa-whatsapp"></i> Beli Sekarang
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="logo" style="margin-bottom: 20px;">Ryz <span>Games</span></div>
+        <p>Hubungi Kami: 0812-3456-7890</p>
+        <div class="social-icons" style="margin-top: 20px;">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p style="margin-top: 30px; font-size: 0.8rem; color: #777;">&copy; 2023 Ryz Games. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data Produk (Bisa ditambah sesuai kebutuhan)
+        const products = {
+            'Free Fire': [
+                { name: '140 Diamonds', price: 'Rp 20.000' },
+                { name: '285 Diamonds', price: 'Rp 40.000' },
+                { name: '710 Diamonds', price: 'Rp 100.000' },
+                { name: '1400 Diamonds', price: 'Rp 200.000' }
+            ],
+            'Mobile Legends': [
+                { name: '86 Diamonds', price: 'Rp 20.000' },
+                { name: '172 Diamonds', price: 'Rp 40.000' },
+                { name: '257 Diamonds', price: 'Rp 60.000' },
+                { name: '706 Diamonds', price: 'Rp 160.000' }
+            ],
+            'PUBG Mobile': [
+                { name: '60 UC', price: 'Rp 14.000' },
+                { name: '325 UC', price: 'Rp 70.000' },
+                { name: '660 UC', price: 'Rp 140.000' }
+            ],
+            'Genshin Impact': [
+                { name: '60 Genesis', price: 'Rp 15.000' },
+                { name: '300 Genesis', price: 'Rp 70.000' },
+                { name: '980 Genesis', price: 'Rp 200.000' }
+            ]
+        };
+
+        let selectedGame = '';
